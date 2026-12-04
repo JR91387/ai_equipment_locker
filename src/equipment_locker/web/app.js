@@ -87,9 +87,12 @@ Locker.route = async function () {
   const hash = location.hash.replace(/^#\/?/, "");
   const [name, arg] = hash.split("/");
   document.querySelectorAll(".views a").forEach((a) =>
-    a.classList.toggle("on", a.dataset.view === (name === "table" ? "table" : "shelves")));
+    a.classList.toggle("on", name !== "kind" && a.dataset.view === (name === "table" ? "table" : "shelves")));
   try {
+    if (!Locker.summary) Locker.summary = await Locker.api("summary");
+    Locker.drawKinds(name === "kind" ? arg : null);
     if (name === "tool" && arg) await Locker.views.tool(decodeURIComponent(arg));
+    else if (name === "kind" && arg) await Locker.views.kind(decodeURIComponent(arg));
     else if (name === "table") await Locker.views.table();
     else if (name === "search") await Locker.views.search(decodeURIComponent(arg || ""));
     else await Locker.views.shelves();
@@ -98,13 +101,21 @@ Locker.route = async function () {
   }
 };
 
+// Kind tabs under the bar, from the summary's totals: one per kind present on this computer.
+Locker.drawKinds = function (active) {
+  const kinds = (Locker.summary && Locker.summary.kinds) || {};
+  document.getElementById("kinds").replaceChildren(...Object.entries(kinds).map(([k, n]) =>
+    Locker.el("a", { href: "#/kind/" + k, class: k === active ? "on" : null },
+      Locker.kindTile(k, k, true), Locker.kindName(k), Locker.el("span", { class: "n" }, n))));
+};
+
 Locker.watchScan = async function () {
   try {
     const state = await Locker.api("scan");
     const wasRunning = Locker.scanRunning;
     Locker.scanRunning = state.running;
     Locker.showScan(state, Locker.summary && Locker.summary.last_scan);
-    if (wasRunning && !state.running) { Locker.toast("Scan finished"); Locker.route(); }
+    if (wasRunning && !state.running) { Locker.toast("Scan finished"); Locker.summary = null; Locker.route(); }
   } catch (err) { /* page stays usable without status */ }
   setTimeout(Locker.watchScan, Locker.scanRunning ? 2000 : 15000);
 };

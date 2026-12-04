@@ -105,6 +105,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, api.summary(conn) | {"scan": self.server.scanner.state})
         if name == "tool" and len(parts) > 1:
             return self._send(200, api.tool_detail(conn, parts[1]))
+        if name == "kind" and len(parts) > 1:
+            return self._send(200, api.by_kind(conn, parts[1]))
         if name == "table":
             return self._send(200, api.table(conn))
         if name == "search":

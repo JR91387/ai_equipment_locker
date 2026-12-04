@@ -34,6 +34,7 @@ on Windows. `--help` and every scan summary show the exact path.
 ## What you get
 - **Shelves** of tools, each with counts of its skills, agents, MCP servers and plugins.
 - **One click** into a tool: every item with its description, every folder with its size.
+- **Kind tabs**: every skill, agent, MCP server or plugin across all your tools, grouped by tool.
 - **Search** that ignores case and punctuation: `code review`, `Code-Review` and `code_review` all match.
 - **Your labels**: notes (with history), tags, favourites and pictures, kept in one SQLite file.
 - **Pinned folders** for anything the built-in list does not know about.
