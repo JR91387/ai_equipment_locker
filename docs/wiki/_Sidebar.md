@@ -1,5 +1,6 @@
 **Equipment Locker**
 - [Home](Home.md)
+- [A tour of the screens](Tour.md)
 - [Getting started](Getting-Started.md)
 - [What it catalogs](What-It-Catalogs.md)
 - [Use with an LLM](Use-with-an-LLM.md)
@@ -7,4 +8,5 @@
 - [Platforms](Platforms.md)
 - [Run on a schedule](Run-On-A-Schedule.md)
 - [View from another machine](View-From-Another-Machine.md)
+- [Brand and colours](Brand-and-Colours.md)
 - [FAQ](FAQ.md)

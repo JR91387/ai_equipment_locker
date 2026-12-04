@@ -42,3 +42,7 @@ Delete it to start over; nothing else is written anywhere.
 - **Search**: type anything; case, dashes, dots and underscores do not matter.
 - **Details**: click any card to see its path and size, and to add a note, tags, a favourite star or a picture.
 - **Pin a folder**: the box under the shelves adds any folder to every future scan.
+
+![Detail panel with a note, tags, a favourite star and a picture](../assets/wiki/detail.png)
+
+More pictures of each screen: [A tour of the screens](Tour.md).

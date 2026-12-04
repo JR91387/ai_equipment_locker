@@ -76,13 +76,11 @@ Add `--read-only` to hide the three labelling tools. The server only serves the 
 - Gentle on disks: a capped number of folder entries per run, unchanged folders are not re-read, low priority.
 
 ## Learn more
-[Getting started](docs/wiki/Getting-Started.md) · [What it catalogs](docs/wiki/What-It-Catalogs.md) ·
+[Tour](docs/wiki/Tour.md) · [Getting started](docs/wiki/Getting-Started.md) · [What it catalogs](docs/wiki/What-It-Catalogs.md) ·
 [Use with an LLM](docs/wiki/Use-with-an-LLM.md) ·
 [Privacy and safety](docs/wiki/Privacy-and-Safety.md) · [Platforms](docs/wiki/Platforms.md) ·
 [Run on a schedule](docs/wiki/Run-On-A-Schedule.md) · [View from another machine](docs/wiki/View-From-Another-Machine.md) ·
-[FAQ](docs/wiki/FAQ.md)
-
-<p align="center"><img src="docs/assets/palette.svg" alt="Palette: field olive, warm cream, khaki sand, muted sky, signal red, deep charcoal" width="600"></p>
+[Brand and colours](docs/wiki/Brand-and-Colours.md) · [FAQ](docs/wiki/FAQ.md)
 
 ## License
 MIT. See `LICENSE`. Equipment Locker was built with AI assistance (Claude). Product names and logos are
