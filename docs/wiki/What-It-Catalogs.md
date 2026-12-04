@@ -21,3 +21,5 @@ for every path, is in [PLACES.md](../PLACES.md).
 | Third-party code | found and tagged, so it can be grouped away from your own work |
 
 When something disappears it is marked gone, never deleted, so the history stays.
+
+![One tool: skills, agents, MCP servers, then its folders and files](../assets/wiki/tool.png)
