@@ -1,0 +1,704 @@
+{
+ "_comment": "Topic icon for an item: keywords matched in its name (x3) and description (x1); no match -> pool[crc32(name) % len]. Icons: web/icons/topics/ (Tabler, MIT).",
+ "icons": {
+  "brand-github": [
+   "github",
+   "pull request",
+   "pr",
+   "gh"
+  ],
+  "brand-gitlab": [
+   "gitlab"
+  ],
+  "git-commit": [
+   "commit",
+   "commits",
+   "changelog"
+  ],
+  "git-branch": [
+   "git",
+   "branch",
+   "merge",
+   "rebase",
+   "worktree",
+   "repo"
+  ],
+  "brand-docker": [
+   "docker",
+   "container",
+   "containers",
+   "compose"
+  ],
+  "brand-aws": [
+   "aws",
+   "amazon",
+   "bedrock",
+   "lambda",
+   "s3"
+  ],
+  "brand-cloudflare": [
+   "cloudflare",
+   "workers",
+   "tunnel",
+   "tunnels"
+  ],
+  "brand-firebase": [
+   "firebase"
+  ],
+  "brand-supabase": [
+   "supabase"
+  ],
+  "brand-vercel": [
+   "vercel",
+   "nextjs",
+   "next"
+  ],
+  "brand-terraform": [
+   "terraform",
+   "infrastructure",
+   "iac"
+  ],
+  "brand-python": [
+   "python",
+   "pip",
+   "pipx",
+   "django",
+   "flask"
+  ],
+  "brand-typescript": [
+   "typescript",
+   "typesafe",
+   "types"
+  ],
+  "brand-javascript": [
+   "javascript",
+   "node",
+   "nodejs"
+  ],
+  "brand-react": [
+   "react",
+   "jsx",
+   "fiber",
+   "spring"
+  ],
+  "brand-threejs": [
+   "threejs",
+   "three",
+   "webgl",
+   "web3d",
+   "3d",
+   "babylonjs",
+   "playcanvas"
+  ],
+  "brand-laravel": [
+   "laravel",
+   "php"
+  ],
+  "brand-npm": [
+   "npm",
+   "package",
+   "packages"
+  ],
+  "brand-figma": [
+   "figma"
+  ],
+  "brand-blender": [
+   "blender"
+  ],
+  "brand-notion": [
+   "notion"
+  ],
+  "brand-asana": [
+   "asana"
+  ],
+  "brand-trello": [
+   "trello",
+   "kanban"
+  ],
+  "brand-slack": [
+   "slack"
+  ],
+  "brand-discord": [
+   "discord"
+  ],
+  "brand-telegram": [
+   "telegram"
+  ],
+  "brand-whatsapp": [
+   "whatsapp",
+   "imessage",
+   "sms"
+  ],
+  "brand-instagram": [
+   "instagram"
+  ],
+  "brand-youtube": [
+   "youtube"
+  ],
+  "brand-linkedin": [
+   "linkedin"
+  ],
+  "brand-google-drive": [
+   "drive",
+   "gdocs",
+   "sheets",
+   "workspace"
+  ],
+  "brand-gmail": [
+   "gmail"
+  ],
+  "brand-stripe": [
+   "stripe",
+   "payments",
+   "checkout",
+   "billing"
+  ],
+  "brand-openai": [
+   "openai",
+   "gpt",
+   "chatgpt",
+   "codex"
+  ],
+  "brand-vscode": [
+   "vscode",
+   "lsp",
+   "ide",
+   "editor"
+  ],
+  "brand-chrome": [
+   "chrome",
+   "chromium",
+   "playwright",
+   "puppeteer",
+   "browser"
+  ],
+  "database": [
+   "database",
+   "sql",
+   "sqlite",
+   "postgres",
+   "postgresql",
+   "mysql",
+   "db",
+   "query"
+  ],
+  "code": [
+   "code",
+   "coding",
+   "developer",
+   "dev",
+   "programming",
+   "refactor",
+   "simplifier"
+  ],
+  "terminal-2": [
+   "terminal",
+   "cli",
+   "shell",
+   "bash",
+   "command",
+   "commands",
+   "script"
+  ],
+  "bug": [
+   "bug",
+   "debug",
+   "debugging",
+   "diagnose",
+   "fix",
+   "errors"
+  ],
+  "test-pipe": [
+   "test",
+   "tests",
+   "testing",
+   "tdd",
+   "unit",
+   "verify",
+   "verification"
+  ],
+  "eye-check": [
+   "review",
+   "reviewer",
+   "audit",
+   "critique",
+   "inspect"
+  ],
+  "shield-lock": [
+   "security",
+   "secure",
+   "cybersecurity",
+   "secret",
+   "secrets",
+   "vulnerability",
+   "pentest"
+  ],
+  "key": [
+   "key",
+   "keys",
+   "token",
+   "auth",
+   "credentials",
+   "password"
+  ],
+  "rocket": [
+   "deploy",
+   "release",
+   "launch",
+   "ship",
+   "startup"
+  ],
+  "server": [
+   "server",
+   "servers",
+   "hosting",
+   "backend",
+   "api"
+  ],
+  "cloud": [
+   "cloud",
+   "saas",
+   "hosted"
+  ],
+  "world": [
+   "web",
+   "website",
+   "site",
+   "websearch",
+   "internet",
+   "domain"
+  ],
+  "search": [
+   "search",
+   "find",
+   "lookup",
+   "explore",
+   "research",
+   "scout",
+   "researcher",
+   "researchers",
+   "finder"
+  ],
+  "mail": [
+   "mail",
+   "email",
+   "inbox",
+   "thunderbird",
+   "outlook"
+  ],
+  "calendar": [
+   "calendar",
+   "schedule",
+   "events",
+   "meeting"
+  ],
+  "message-circle": [
+   "chat",
+   "message",
+   "messages",
+   "conversation",
+   "fakechat"
+  ],
+  "messages": [
+   "consensus",
+   "council",
+   "debate",
+   "discuss",
+   "panel"
+  ],
+  "language": [
+   "translate",
+   "translation",
+   "language",
+   "languages",
+   "i18n"
+  ],
+  "writing": [
+   "write",
+   "writer",
+   "writing",
+   "copy",
+   "humanizer",
+   "unslop",
+   "prose",
+   "voice"
+  ],
+  "file-text": [
+   "document",
+   "documents",
+   "doc",
+   "markdown",
+   "pdf",
+   "docx",
+   "report",
+   "docs",
+   "documentation",
+   "readme",
+   "files",
+   "filesystem"
+  ],
+  "book": [
+   "book",
+   "books",
+   "guide",
+   "study",
+   "learning",
+   "explanatory",
+   "teach",
+   "tutorial"
+  ],
+  "notebook": [
+   "notes",
+   "note",
+   "journal",
+   "obsidian",
+   "vault",
+   "memory"
+  ],
+  "photo": [
+   "image",
+   "images",
+   "photo",
+   "photos",
+   "picture",
+   "lightcraft",
+   "photocraft"
+  ],
+  "movie": [
+   "video",
+   "videos",
+   "film",
+   "filmcraft",
+   "ffmpeg",
+   "hyperframes",
+   "render"
+  ],
+  "microphone": [
+   "podcast",
+   "audio",
+   "transcribe",
+   "speech",
+   "whisper"
+  ],
+  "music": [
+   "music",
+   "song",
+   "sound"
+  ],
+  "palette": [
+   "design",
+   "designer",
+   "style",
+   "theme",
+   "color",
+   "colours",
+   "brand"
+  ],
+  "brush": [
+   "paint",
+   "texture",
+   "texturing",
+   "substance",
+   "art",
+   "illustration"
+  ],
+  "sparkles": [
+   "animate",
+   "animation",
+   "motion",
+   "animotion",
+   "lottie",
+   "rive",
+   "gsap",
+   "effects",
+   "vfx"
+  ],
+  "arrows-vertical": [
+   "scroll",
+   "reveal",
+   "parallax",
+   "locomotive"
+  ],
+  "layout": [
+   "frontend",
+   "ui",
+   "ux",
+   "layout",
+   "component",
+   "components",
+   "21st",
+   "shadcn"
+  ],
+  "presentation": [
+   "presentation",
+   "slides",
+   "deck",
+   "pitch",
+   "powerpoint",
+   "pptx"
+  ],
+  "chart-bar": [
+   "chart",
+   "charts",
+   "dashboard",
+   "analytics",
+   "metrics",
+   "insights",
+   "dataviz",
+   "telemetry"
+  ],
+  "table": [
+   "table",
+   "spreadsheet",
+   "xlsx",
+   "csv",
+   "excel"
+  ],
+  "math-function": [
+   "math",
+   "olympiad",
+   "calculus",
+   "equation",
+   "formula"
+  ],
+  "currency-dollar": [
+   "finance",
+   "financial",
+   "money",
+   "budget",
+   "cost",
+   "pricing",
+   "monarch"
+  ],
+  "receipt": [
+   "receipt",
+   "receipts",
+   "invoice",
+   "expenses"
+  ],
+  "briefcase": [
+   "job",
+   "jobs",
+   "jobspy",
+   "career",
+   "resume",
+   "business",
+   "advisor"
+  ],
+  "home": [
+   "home",
+   "house",
+   "sweethome3d",
+   "floorplan"
+  ],
+  "map": [
+   "map",
+   "maps",
+   "geo",
+   "location",
+   "world"
+  ],
+  "robot": [
+   "agent",
+   "agents",
+   "bot",
+   "automation",
+   "autonomous"
+  ],
+  "brain": [
+   "think",
+   "thinking",
+   "reason",
+   "reasoning",
+   "deepthink",
+   "blindspots"
+  ],
+  "bulb": [
+   "idea",
+   "ideas",
+   "brainstorm",
+   "explain",
+   "why",
+   "how"
+  ],
+  "list-check": [
+   "plan",
+   "planner",
+   "planning",
+   "todo",
+   "tasks",
+   "checklist",
+   "roadmap"
+  ],
+  "repeat": [
+   "loop",
+   "ralph",
+   "recurring",
+   "babysit",
+   "watch"
+  ],
+  "refresh": [
+   "sync",
+   "update",
+   "updates",
+   "refresh",
+   "migrate",
+   "migration",
+   "modernization"
+  ],
+  "plug": [
+   "mcp",
+   "plugin",
+   "plugins",
+   "integration",
+   "integrations",
+   "connector"
+  ],
+  "webhook": [
+   "hook",
+   "hooks",
+   "hookify",
+   "webhook",
+   "trigger"
+  ],
+  "settings": [
+   "setup",
+   "config",
+   "configure",
+   "settings",
+   "statusline",
+   "keybindings"
+  ],
+  "tool": [
+   "tool",
+   "tools",
+   "toolkit",
+   "toolchest",
+   "utility"
+  ],
+  "wand": [
+   "magic",
+   "impeccable",
+   "polish",
+   "boost",
+   "elevation",
+   "improve"
+  ],
+  "scissors": [
+   "cut",
+   "trim",
+   "deslop",
+   "slim",
+   "reduce",
+   "bloat",
+   "distill"
+  ],
+  "speakerphone": [
+   "brag",
+   "announce",
+   "marketing",
+   "launch video",
+   "social"
+  ],
+  "users": [
+   "team",
+   "users",
+   "people",
+   "cowork",
+   "collaborate",
+   "fleet"
+  ],
+  "user": [
+   "persona",
+   "profile",
+   "account",
+   "user"
+  ],
+  "puzzle": [
+   "skill",
+   "skills",
+   "creator",
+   "extension",
+   "extensions"
+  ],
+  "box": [
+   "artifact",
+   "artifacts",
+   "registry",
+   "collection",
+   "locker",
+   "archive"
+  ],
+  "copy": [
+   "clone",
+   "duplicate",
+   "remix",
+   "copy-site"
+  ],
+  "clock": [
+   "time",
+   "timer",
+   "session",
+   "sessions",
+   "delayed",
+   "wakeup"
+  ],
+  "school": [
+   "course",
+   "lesson",
+   "lessons",
+   "students",
+   "school"
+  ],
+  "trophy": [
+   "win",
+   "goal",
+   "goals",
+   "achievement",
+   "productivity"
+  ],
+  "certificate": [
+   "license",
+   "licence",
+   "compliance",
+   "legal",
+   "policy"
+  ],
+  "cube": [
+   "model",
+   "models",
+   "llm",
+   "ollama",
+   "weights"
+  ],
+  "flask": [
+   "playground",
+   "example",
+   "examples",
+   "sandbox",
+   "demo"
+  ]
+ },
+ "pool": [
+  "star",
+  "diamond",
+  "flame",
+  "compass",
+  "target",
+  "anchor",
+  "atom",
+  "bolt",
+  "feather",
+  "leaf",
+  "planet",
+  "flag-3",
+  "hexagon",
+  "triangle",
+  "circle-dot",
+  "square-rotated",
+  "infinity",
+  "crown",
+  "shape",
+  "badge"
+ ]
+}
