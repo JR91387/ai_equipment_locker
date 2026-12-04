@@ -146,12 +146,13 @@ def _mark_gone(conn, ctx, loc_id, seen):
 
 
 def collect_run(conn, ctx, budget):
-    """Collect items for this run's present locations that changed this run or have no items yet."""
+    """Collect items for this run's present locations that changed this run, have no items yet or are queued."""
     rows = conn.execute("""SELECT l.id, l.path, l.kind, c.code AS category FROM location l
                            JOIN ref_category c ON c.id = l.category_id JOIN ref_presence p ON p.id = l.presence_id
                            WHERE l.machine_id = ? AND l.last_seen_run = ? AND p.code = 'present' AND l.is_retired = 0
                              AND (EXISTS (SELECT 1 FROM location_change lc WHERE lc.location_id = l.id AND lc.run_id = ?)
-                                  OR NOT EXISTS (SELECT 1 FROM item i WHERE i.location_id = l.id))""",
+                                  OR NOT EXISTS (SELECT 1 FROM item i WHERE i.location_id = l.id)
+                                  OR l.id IN (SELECT location_id FROM recollect))""",
                         (ctx["machine_id"], ctx["run_id"], ctx["run_id"])).fetchall()
     total = 0
     for r in rows:
@@ -159,4 +160,5 @@ def collect_run(conn, ctx, budget):
         if found or r["category"] in DIR_KINDS:
             _mark_gone(conn, ctx, r["id"], _upsert(conn, ctx, r["id"], list(found)))
             total += len(found)
+        conn.execute("DELETE FROM recollect WHERE location_id = ?", (r["id"],))
     return total

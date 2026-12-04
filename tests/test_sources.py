@@ -117,6 +117,11 @@ class TestStored(unittest.TestCase):
         scan.run(conn, DOC, opts)
         self.assertEqual(conn.execute(q).fetchone()[0], "https://two.dev")
         self.assertEqual(conn.execute("SELECT COUNT(*) FROM item_change").fetchone()[0], before)
+        conn.execute("UPDATE item SET source_url = NULL")  # a catalogue from before 008
+        conn.execute("INSERT INTO recollect (location_id) SELECT id FROM location")
+        scan.run(conn, DOC, opts)
+        self.assertEqual(conn.execute(q).fetchone()[0], "https://two.dev")
+        self.assertEqual(conn.execute("SELECT COUNT(*) FROM recollect").fetchone()[0], 0)
 
 
 if __name__ == "__main__":
