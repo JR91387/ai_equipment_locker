@@ -19,6 +19,9 @@
     add("Status", d.presence && d.presence !== "present" ? d.presence : null);
     add("Origin", d.origin === "vendored" ? "Inside third-party code" : null);
     add("Project", d.project_root, "path");
+    if (/^https?:\/\//.test(d.source_url || "")) {
+      add("Source", el("a", { href: d.source_url, target: "_blank", rel: "noopener noreferrer" }, d.source_url), "path");
+    }
     return el("dl", {}, rows);
   }
 
@@ -77,7 +80,7 @@
     const target = { kind, id: kind === "tool" ? id : Number(id) };
     const title = (d.annotation && d.annotation.label) || d.name || d.display || (d.path || "").split(/[\\/]/).pop();
     const parts = [el("button", { class: "quiet close", type: "button", on: { click: close } }, "Close"),
-      kind === "tool" && !d.image_id ? Locker.thumb(d) : kind === "item" ? Locker.kindTile(d.kind, d.name) : null,
+      kind === "tool" && !d.image_id ? Locker.thumb(d) : kind === "item" ? Locker.kindTile(d.kind, d.name, false, d.icon) : null,
       el("h2", {}, title), facts(d, kind), ...editors(d, target, () => open(kind, id)), ...(history(d) || [])];
     panel.replaceChildren(...parts.filter(Boolean));
     panel.hidden = false;

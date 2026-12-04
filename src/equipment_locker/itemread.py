@@ -5,6 +5,8 @@ import json
 import os
 import tomllib
 
+from . import sources
+
 FRONTMATTER_BYTES = 8 * 1024
 MANIFEST_BYTES = 64 * 1024
 CONFIG_BYTES = 1024 * 1024
@@ -55,7 +57,7 @@ def _yaml_fields(lines, wanted):
 
 
 def frontmatter(path):
-    """{'name', 'description'} from a Markdown file's frontmatter (first 8 KB only); {} if none."""
+    """{'name', 'description', 'source_url'} from a Markdown file's frontmatter (first 8 KB only); {} if none."""
     raw = _head(path, FRONTMATTER_BYTES)
     if not raw:
         return {}
@@ -65,8 +67,10 @@ def frontmatter(path):
     end = next((i for i, line in enumerate(lines[1:], 1) if line.strip() == "---"), None)
     if end is None:
         return {}
-    fields = _yaml_fields(lines[1:end], ("name", "description"))
-    return {k: _clip(v) for k, v in fields.items() if v}
+    fields = _yaml_fields(lines[1:end], ("name", "description", *sources.FIELDS))
+    out = {k: _clip(fields[k]) for k in ("name", "description") if fields.get(k)}
+    url = sources.from_fields(fields)
+    return {**out, "source_url": url} if url else out
 
 
 def manifest(path):
@@ -78,7 +82,9 @@ def manifest(path):
         return {}
     if not isinstance(data, dict):
         return {}
-    return {k: _clip(data[k]) for k in ("name", "description") if isinstance(data.get(k), str)}
+    out = {k: _clip(data[k]) for k in ("name", "description") if isinstance(data.get(k), str)}
+    url = sources.from_fields(data)
+    return {**out, "source_url": url} if url else out
 
 
 def toml_description(path):

@@ -29,10 +29,14 @@
   const TILES = ["#3B4F2F", "#4E86A6", "#B4422C", "#8C7448", "#2B3026", "#6E7F4F", "#2F6680", "#9A5A3C"];
   const hash = (s) => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-  // Small square with the kind's icon; its colour comes from the item's name, so neighbours differ but never shuffle.
-  function kindTile(kind, seed, small) {
+  // Square tile; its colour comes from the item's name, so neighbours differ but never shuffle. With a topic icon,
+  // the topic is the big glyph and a corner badge keeps the kind; small tiles show the kind only.
+  function kindTile(kind, seed, small, topic) {
     const icon = KINDS.has(kind) ? kind : "folder";
-    const box = el("span", { class: "ktile" + (small ? " small" : "") }, el("img", { src: "icons/kinds/" + icon + ".svg", alt: "" }));
+    const kindImg = el("img", { src: "icons/kinds/" + icon + ".svg", alt: "" });
+    const box = topic && !small
+      ? el("span", { class: "ktile" }, el("img", { src: "icons/topics/" + topic + ".svg", alt: "" }), el("span", { class: "badge" }, kindImg))
+      : el("span", { class: "ktile" + (small ? " small" : "") }, kindImg);
     box.style.backgroundColor = icon === "folder" ? "#8C7448" : TILES[hash(seed) % TILES.length];
     return box;
   }
@@ -73,7 +77,7 @@
 
   function itemCard(it) {
     return el("button", { class: "card row", type: "button", on: { click: () => Locker.detail.open("item", it.id) } },
-      kindTile(it.kind, it.name), el("div", { class: "body" },
+      kindTile(it.kind, it.name, false, it.icon), el("div", { class: "body" },
         el("h3", {}, it.is_favorite ? el("span", { class: "star" }, "★ ") : null, it.label || it.name),
         it.description ? el("div", { class: "desc" }, it.description) : el("div", { class: "meta" }, "No description")));
   }
