@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Views: tool shelves, one tool, flat table, search results. All text goes in via textContent (no HTML injection).
+// Views: tool shelves, one tool, one kind across tools, flat table, search results. All text goes in via textContent (no HTML injection).
 "use strict";
 
 (function () {
@@ -139,5 +139,16 @@
         : empty("Nothing matches", "Check the spelling or clear the search to see every tool."));
   }
 
-  Locker.views = { shelves, tool, table, search };
+  async function kind(code) {
+    const data = await Locker.api("kind/" + encodeURIComponent(code));
+    const total = data.groups.reduce((n, g) => n + g.items.length, 0);
+    const sections = data.groups.map((g) => el("section", {},
+      el("h2", { class: "kind-head" }, el("a", { href: "#/tool/" + g.tool }, g.display), " (" + g.items.length + ")"),
+      el("div", { class: "grid compact" }, g.items.map(itemCard))));
+    Locker.view.replaceChildren(...head(Locker.kindName(code) + " (" + total + ")",
+      "across " + data.groups.length + (data.groups.length === 1 ? " tool" : " tools")),
+      ...(sections.length ? sections : [empty("None here", "No " + Locker.kindName(code).toLowerCase() + " found yet.")]));
+  }
+
+  Locker.views = { shelves, tool, table, search, kind };
 })();

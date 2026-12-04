@@ -59,6 +59,13 @@ class TestServer(unittest.TestCase):
         _, r = self.get("/api/search?q=FIRST")
         self.assertTrue(any(x["title"] == "one" for x in r["results"]))
 
+    def test_kind_across_tools(self):
+        _, s = self.get("/api/summary")
+        self.assertEqual(s["kinds"].get("skill"), 1)
+        _, k = self.get("/api/kind/skill")
+        self.assertEqual([(g["tool"], [i["name"] for i in g["items"]]) for g in k["groups"]], [("claude-code", ["one"])])
+        self.assertEqual(self.get("/api/kind/nothing")[1]["groups"], [])
+
     def test_note_tag_image_round_trip(self):
         target = {"kind": "tool", "id": "claude-code"}
         self.assertEqual(self.post("annotation", {"target": target, "fields": {"note": "daily"}})[0], 200)

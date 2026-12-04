@@ -38,6 +38,7 @@ Delete it to start over; nothing else is written anywhere.
 
 ## Using the page
 - **Shelves**: one card per tool. Click to open it.
+- **Kind tabs** (under the bar): every skill, agent, MCP server, plugin and so on across all tools, grouped by tool.
 - **Table**: everything in one sortable list.
 - **Search**: type anything; case, dashes, dots and underscores do not matter.
 - **Details**: click any card to see its path and size, and to add a note, tags, a favourite star or a picture.

@@ -58,7 +58,16 @@ def summary(conn):
     last = conn.execute("""SELECT r.id, r.started, r.finished, s.code AS status FROM scan_run r
                            JOIN ref_run_status s ON s.id = r.status_id ORDER BY r.id DESC LIMIT 1""").fetchone()
     tools.sort(key=lambda t: (-(t["is_favorite"] or 0), -t["present"], t["tool"]))
-    return {"tools": tools, "last_scan": dict(last) if last else None}
+    kinds = {}
+    for t in tools:
+        for k, n in t["items"].items():
+            kinds[k] = kinds.get(k, 0) + n
+    return {"tools": tools, "kinds": dict(sorted(kinds.items(), key=lambda kv: _kind_rank(kv[0]))),
+            "last_scan": dict(last) if last else None}
+
+
+def _kind_rank(kind):
+    return (ITEM_ORDER.index(kind) if kind in ITEM_ORDER else 99, kind)
 
 
 ITEMS_SQL = """SELECT i.id, k.code AS kind, i.name, i.description, l.path || '/' || i.rel_path AS path,
@@ -66,6 +75,8 @@ ITEMS_SQL = """SELECT i.id, k.code AS kind, i.name, i.description, l.path || '/'
                JOIN location l ON l.id = i.location_id JOIN ref_tool t ON t.id = l.tool_id
                JOIN ref_presence p ON p.id = i.presence_id LEFT JOIN annotation a ON a.item_id = i.id
                WHERE t.code = ? AND p.code = 'present' AND i.is_retired = 0 ORDER BY lower(i.name)"""
+KIND_SQL = ITEMS_SQL.replace("a.label FROM", "a.label, t.code AS tool, t.display FROM").replace(
+    "WHERE t.code = ?", "WHERE k.code = ?")
 LOC_SQL = """SELECT v.id, v.category, v.kind, v.path, v.size_bytes, v.size_over, v.presence, v.origin, v.project_root,
                     a.is_favorite, a.label FROM v_location_current v LEFT JOIN annotation a ON a.location_id = v.id
              WHERE v.tool = ? ORDER BY v.origin, v.path"""
@@ -76,9 +87,17 @@ def tool_detail(conn, code):
     groups = {}
     for it in _rows(conn, ITEMS_SQL, (code,)):
         groups.setdefault(it["kind"], []).append(it)
-    ordered = [{"kind": k, "items": groups[k]} for k in sorted(groups, key=lambda k: (
-        ITEM_ORDER.index(k) if k in ITEM_ORDER else 99, k))]
+    ordered = [{"kind": k, "items": groups[k]} for k in sorted(groups, key=_kind_rank)]
     return {"tool": code, "groups": ordered, "locations": _rows(conn, LOC_SQL, (code,))}
+
+
+def by_kind(conn, kind):
+    """Every present item of one kind, across tools: one group per tool, biggest first."""
+    groups = {}
+    for it in _rows(conn, KIND_SQL, (kind,)):
+        groups.setdefault((it.pop("tool"), it.pop("display")), []).append(it)
+    ordered = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0][0]))
+    return {"kind": kind, "groups": [{"tool": t, "display": d, "items": items} for (t, d), items in ordered]}
 
 
 def table(conn, limit=2000):
