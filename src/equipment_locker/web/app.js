@@ -91,6 +91,7 @@ Locker.route = async function () {
   try {
     if (!Locker.summary) Locker.summary = await Locker.api("summary");
     Locker.drawKinds(name === "kind" ? arg : null);
+    Locker.showScan(Locker.summary.scan, Locker.summary.last_scan);
     if (name === "tool" && arg) await Locker.views.tool(decodeURIComponent(arg));
     else if (name === "kind" && arg) await Locker.views.kind(decodeURIComponent(arg));
     else if (name === "table") await Locker.views.table();
