@@ -14,8 +14,8 @@ for every path, is in [PLACES.md](../PLACES.md).
 | Thing | Recorded |
 |---|---|
 | Folders and files | path, exists or not, size, last change |
-| Skills, agents, commands, rules | name and the description in their frontmatter |
-| Plugins and extensions | name and description from their manifest |
+| Skills, agents, commands, rules | name and the description in their frontmatter, plus a source URL if declared |
+| Plugins and extensions | name and description from their manifest; source URL from the manifest or its marketplace entry |
 | MCP servers | name only (never command, arguments, URLs or keys) |
 | Models | folder name |
 | Third-party code | found and tagged, so it can be grouped away from your own work |

@@ -55,6 +55,14 @@ differ but never reshuffle. The colours are olive `#3B4F2F`, steel blue `#4E86A6
 `#2B3026`, moss `#6E7F4F`, deep sky `#2F6680` and rust `#9A5A3C`, plus brown `#8C7448`, which is always used for
 folders.
 
+## Topic icons
+On full-size tiles the big glyph is a topic icon and the kind moves to a small ink badge in the corner. The icon is
+picked from keywords in the item's name (worth 3) and description (worth 1): `sql-explainer` gets a database,
+`github-pr` the GitHub mark, `docker-helper` the Docker whale. With no keyword match, a fixed pool of generic shapes
+is used, chosen by a hash of the name, so an item keeps its icon between runs. The keywords live in
+`src/equipment_locker/topics.json`; the 120 white outline icons come from [Tabler Icons](https://tabler.io/icons)
+3.55.0 (MIT, `src/equipment_locker/web/icons/topics/`). Small tiles in tabs, headings and the table show the kind only.
+
 ## Art
 | Piece | File | Where it appears |
 |---|---|---|

@@ -27,10 +27,17 @@ space they take. Known tools show their own icon. The others get a palette gradi
 Everything one tool has, grouped by kind: skills, agents, commands, MCP servers, plugins, then the folders and files
 behind them with their sizes. **Note, tags, picture** labels the tool itself.
 
+## Kind tabs
+![The Skills tab: every skill across all tools, grouped by tool, each with its own topic icon](../assets/wiki/kind.png)
+
+The tabs under the title (**Skills**, **Agents**, **MCP servers**, **Plugins** and so on) show one kind across every
+tool, grouped by tool, biggest first. Each tile's big icon hints at the item's topic; the small corner badge is its kind.
+
 ## Details: note, tags, favourite, picture
 ![Detail panel for the code-review skill with a note, two tags, a favourite star and a picture](../assets/wiki/detail.png)
 
-Click any card to see what it is and where it lives. Add a note (every earlier version is kept), tags, a favourite star
+Click any card to see what it is and where it lives, and, when the item declares one, a **Source** link to where it
+comes from. Add a note (every earlier version is kept), tags, a favourite star
 or a picture of up to 2 MB. Labels live only in the catalogue; your tool files are never touched. Press **Esc** or
 **Close** to go back.
 
