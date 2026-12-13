@@ -1,28 +1,18 @@
 # SPDX-License-Identifier: MIT
 """Read and write operations behind the local page. Each takes a connection and returns JSON-ready data."""
 import base64
-import re
 import zlib
-from functools import cache
-from pathlib import Path
 
 from . import annotations as ann
-from . import search
+from . import brands, search, topics
 
-TOOL_ICONS = Path(__file__).resolve().parent / "web" / "icons" / "tools"
 GRADIENTS = 10
 LIGHT_GRADIENTS = {2, 5, 9}  # pale blends: lettering on them is dark
 
 
-@cache
 def icon_for(code):
     """(url, dark_tile) for a bundled tool icon, or (None, False). Very light brand colours sit on a dark tile."""
-    path = TOOL_ICONS / f"{code}.svg"
-    if not path.is_file():
-        return None, False
-    m = re.search(r'fill="#([0-9A-Fa-f]{6})"', path.read_text())
-    r, g, b = (int(m.group(1)[i:i + 2], 16) / 255 for i in (0, 2, 4)) if m else (0, 0, 0)
-    return f"icons/tools/{code}.svg", 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.6
+    return brands.icon("tools", code)
 
 
 def gradient_for(code):
@@ -35,6 +25,15 @@ ITEM_ORDER = ("skill", "agent", "command", "mcp_server", "plugin", "extension", 
 
 def _rows(conn, sql, args=()):
     return [dict(r) for r in conn.execute(sql, args).fetchall()]
+
+
+def _items(conn, sql, arg):
+    """Item rows, each with the topic icon its name and description suggest."""
+    rows = _rows(conn, sql, (arg,))
+    for it in rows:
+        it["icon"] = topics.pick(it["name"], it["description"])
+        it["brand"], it["brand_dark"] = brands.for_item(it)
+    return rows
 
 
 def summary(conn):
@@ -71,7 +70,7 @@ def _kind_rank(kind):
 
 
 ITEMS_SQL = """SELECT i.id, k.code AS kind, i.name, i.description, l.path || '/' || i.rel_path AS path,
-                      a.is_favorite, a.label FROM item i JOIN ref_item_kind k ON k.id = i.kind_id
+                      i.source_url, a.is_favorite, a.label FROM item i JOIN ref_item_kind k ON k.id = i.kind_id
                JOIN location l ON l.id = i.location_id JOIN ref_tool t ON t.id = l.tool_id
                JOIN ref_presence p ON p.id = i.presence_id LEFT JOIN annotation a ON a.item_id = i.id
                WHERE t.code = ? AND p.code = 'present' AND i.is_retired = 0 ORDER BY lower(i.name)"""
@@ -85,7 +84,7 @@ LOC_SQL = """SELECT v.id, v.category, v.kind, v.path, v.size_bytes, v.size_over,
 def tool_detail(conn, code):
     """One tool's shelf: items grouped by kind, then its folders and files."""
     groups = {}
-    for it in _rows(conn, ITEMS_SQL, (code,)):
+    for it in _items(conn, ITEMS_SQL, code):
         groups.setdefault(it["kind"], []).append(it)
     ordered = [{"kind": k, "items": groups[k]} for k in sorted(groups, key=_kind_rank)]
     return {"tool": code, "groups": ordered, "locations": _rows(conn, LOC_SQL, (code,))}
@@ -94,7 +93,7 @@ def tool_detail(conn, code):
 def by_kind(conn, kind):
     """Every present item of one kind, across tools: one group per tool, biggest first."""
     groups = {}
-    for it in _rows(conn, KIND_SQL, (kind,)):
+    for it in _items(conn, KIND_SQL, kind):
         groups.setdefault((it.pop("tool"), it.pop("display")), []).append(it)
     ordered = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0][0]))
     return {"kind": kind, "groups": [{"tool": t, "display": d, "items": items} for (t, d), items in ordered]}
@@ -116,7 +115,7 @@ DETAIL_SQL = {
     "location": "SELECT v.*, pl.holds FROM v_location_current v LEFT JOIN place pl ON pl.id = "
                 "(SELECT place_id FROM location WHERE id = v.id) WHERE v.id = ?",
     "item": """SELECT i.id, k.code AS kind, i.name, i.description, l.path || '/' || i.rel_path AS path, t.code AS tool,
-                      i.first_seen_run, i.last_seen_run FROM item i JOIN ref_item_kind k ON k.id = i.kind_id
+                      i.source_url, i.first_seen_run, i.last_seen_run FROM item i JOIN ref_item_kind k ON k.id = i.kind_id
                JOIN location l ON l.id = i.location_id JOIN ref_tool t ON t.id = l.tool_id WHERE i.id = ?""",
     "tool": "SELECT t.id, t.code AS tool, t.display FROM ref_tool t WHERE t.code = ?",
 }
@@ -139,6 +138,9 @@ def detail(conn, kind, ident):
         out["gradient"] = gradient_for(ident)
         out["gradient_light"] = out["gradient"] in LIGHT_GRADIENTS
         out["icon"], out["icon_dark"] = icon_for(out["tool"])
+    if kind == "item":
+        out["icon"] = topics.pick(out["name"], out["description"])
+        out["brand"], out["brand_dark"] = brands.for_item(out)
     if kind == "location":
         out["history"] = _rows(conn, """SELECT c.code AS change, lc.at, lc.size_bytes FROM location_change lc
                                         JOIN ref_change c ON c.id = lc.change_id WHERE lc.location_id = ?

@@ -39,7 +39,10 @@ on Windows. `--help` and every scan summary show the exact path.
 - **Your labels**: notes (with history), tags, favourites and pictures, kept in one SQLite file.
 - **Pinned folders** for anything the built-in list does not know about.
 - **Recognisable tools**: known tools show their own icon; the rest get one of ten palette gradients.
-- **Kinds at a glance**: a wrench for skills, a robot for agents, a plug for MCP servers, each on its own colour.
+- **Kinds at a glance**: each item's tile shows a topic icon picked from its name and description (a database for
+  `sql-explainer`, the GitHub mark for `github-pr`), with a corner badge for its kind: wrench, robot, plug.
+- **Source links**: when a skill, plugin or marketplace entry declares where it comes from (a GitHub or other web
+  address), the details show it.
 
 ## Ask it from an LLM (MCP)
 Equipment Locker includes a small MCP server, so Claude, a local model or any MCP client can look things up in
@@ -73,6 +76,8 @@ Add `--read-only` to hide the three labelling tools. The server only serves the 
 - Everything stays on your computer: one SQLite file, a page served only to `127.0.0.1`.
 - Read-only: files are listed, never opened, except the first 8 KB of a skill or agent file (for its
   name and description), plugin manifests, and MCP config files (for server **names** only, never their settings).
+- A source URL is stored only when an item declares one itself, and only as a plain `http(s)` address (no
+  passwords or query strings). MCP servers never get one.
 - Login files are only checked for existence. Symbolic links are never followed.
 - Gentle on disks: a capped number of folder entries per run, unchanged folders are not re-read, low priority.
 

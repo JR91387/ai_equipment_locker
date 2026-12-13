@@ -11,7 +11,7 @@ from pathlib import Path
 import helpers  # noqa: F401
 from test_annotations import png
 
-from equipment_locker import server
+from equipment_locker import server, topics
 
 
 class TestServer(unittest.TestCase):
@@ -65,6 +65,11 @@ class TestServer(unittest.TestCase):
         _, k = self.get("/api/kind/skill")
         self.assertEqual([(g["tool"], [i["name"] for i in g["items"]]) for g in k["groups"]], [("claude-code", ["one"])])
         self.assertEqual(self.get("/api/kind/nothing")[1]["groups"], [])
+        item = k["groups"][0]["items"][0]
+        self.assertIn("source_url", item)
+        self.assertTrue((Path(topics.__file__).parent / "web/icons/topics" / f"{item['icon']}.svg").is_file())
+        _, d = self.get(f"/api/detail/item/{item['id']}")
+        self.assertEqual(d["icon"], item["icon"])
 
     def test_note_tag_image_round_trip(self):
         target = {"kind": "tool", "id": "claude-code"}

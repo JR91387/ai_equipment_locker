@@ -63,9 +63,9 @@ class TestCollect(unittest.TestCase):
              json.dumps({"name": "p1", "description": "plug"}))
         make(self.tmp / "agents" / "rev.md", "---\ndescription: reviews\n---\n")
         b = Budget(1000)
-        self.assertEqual(collect(self.tmp / "skills", "skills", "dir", b), [("skill", "one", "first", "one/SKILL.md")])
+        self.assertEqual(collect(self.tmp / "skills", "skills", "dir", b), [("skill", "one", "first", "one/SKILL.md", None)])
         self.assertEqual([i[1:3] for i in collect(self.tmp / "plugins", "plugins", "dir", b)], [("p1", "plug")])
-        self.assertEqual(collect(self.tmp / "agents", "agents", "dir", b), [("agent", "rev", "reviews", "rev.md")])
+        self.assertEqual(collect(self.tmp / "agents", "agents", "dir", b), [("agent", "rev", "reviews", "rev.md", None)])
 
     @unittest.skipIf(not hasattr(os, "symlink"), "no symlinks")
     def test_symlinked_skill_file_not_read(self):

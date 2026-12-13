@@ -1,0 +1,5 @@
+Some icons in this folder and in ../tools come from selfh.st icons (https://selfh.st/icons/,
+https://github.com/selfhst/icons, commit 797625b8ebb238ac5e3945835c53d22eca8205ed), by selfh.st,
+licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+Changes: width, height and inline style attributes removed; no other edits. SOURCES.md lists which files they are.
+Product names and logos are trademarks of their owners.
