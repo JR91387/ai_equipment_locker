@@ -62,6 +62,9 @@ picked from keywords in the item's name (worth 3) and description (worth 1): `sq
 is used, chosen by a hash of the name, so an item keeps its icon between runs. The keywords live in
 `src/equipment_locker/topics.json`; the 120 white outline icons come from [Tabler Icons](https://tabler.io/icons)
 3.55.0 (MIT, `src/equipment_locker/web/icons/topics/`). Small tiles in tabs, headings and the table show the kind only.
+An MCP server, plugin or extension named after a product (github, notion, gopls-lsp) shows that product's logo on a
+plain tile instead, keeping the kind badge. The logos and the names they match are in
+`src/equipment_locker/web/icons/brands/` and `src/equipment_locker/brands.json`.
 
 ## Art
 | Piece | File | Where it appears |

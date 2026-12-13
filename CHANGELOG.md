@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- Brand icons for 9 more tools (Codex, ChatGPT, Antigravity, OpenAI, Kiro, Goose, Amp, Roo Code, VS Code), from
+  LobeHub icons (MIT) and selfh.st icons (CC BY 4.0).
+- MCP servers, plugins and extensions named after a product (GitHub, Notion, Linear, Docker, React, Python and about
+  150 more) show that product's logo instead of a topic icon. Names match exactly, or after a packaging word such as
+  `mcp-server-` or `-lsp`; anything else keeps its topic icon. Item data from the page and the API carries `brand`.
 - Scans list up to 1,000,000 folder entries by default (was 50,000), so big machines finish in one run.
 - A `partial` scan says which limit ran out and suggests `--max-entries`; sizes it skipped show as
   "not measured" instead of 0 bytes.
