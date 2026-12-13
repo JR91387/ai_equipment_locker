@@ -1,0 +1,999 @@
+{
+ "aframe": {
+  "aliases": [
+   "aframe",
+   "a-frame"
+  ],
+  "prefix": true
+ },
+ "airtable": {
+  "aliases": [
+   "airtable"
+  ],
+  "prefix": false
+ },
+ "amp": {
+  "aliases": [
+   "amp"
+  ],
+  "prefix": false
+ },
+ "ansible": {
+  "aliases": [
+   "ansible"
+  ],
+  "prefix": false
+ },
+ "anthropic": {
+  "aliases": [
+   "anthropic"
+  ],
+  "prefix": false
+ },
+ "antigravity": {
+  "aliases": [
+   "antigravity"
+  ],
+  "prefix": false
+ },
+ "asana": {
+  "aliases": [
+   "asana"
+  ],
+  "prefix": false
+ },
+ "atlassian": {
+  "aliases": [
+   "atlassian"
+  ],
+  "prefix": false
+ },
+ "aws": {
+  "aliases": [
+   "aws",
+   "amazon-web-services"
+  ],
+  "prefix": true
+ },
+ "azure": {
+  "aliases": [
+   "azure"
+  ],
+  "prefix": false
+ },
+ "babylonjs": {
+  "aliases": [
+   "babylonjs",
+   "babylon"
+  ],
+  "prefix": true
+ },
+ "bitbucket": {
+  "aliases": [
+   "bitbucket"
+  ],
+  "prefix": false
+ },
+ "blender": {
+  "aliases": [
+   "blender"
+  ],
+  "prefix": true
+ },
+ "brave": {
+  "aliases": [
+   "brave",
+   "brave-search"
+  ],
+  "prefix": false
+ },
+ "bun": {
+  "aliases": [
+   "bun"
+  ],
+  "prefix": false
+ },
+ "claude": {
+  "aliases": [
+   "claude",
+   "anthropic-claude"
+  ],
+  "prefix": true
+ },
+ "cline": {
+  "aliases": [
+   "cline"
+  ],
+  "prefix": false
+ },
+ "cloudflare": {
+  "aliases": [
+   "cloudflare"
+  ],
+  "prefix": true
+ },
+ "codex": {
+  "aliases": [
+   "codex",
+   "openai-codex"
+  ],
+  "prefix": false
+ },
+ "cohere": {
+  "aliases": [
+   "cohere"
+  ],
+  "prefix": false
+ },
+ "confluence": {
+  "aliases": [
+   "confluence"
+  ],
+  "prefix": false
+ },
+ "copilot": {
+  "aliases": [
+   "copilot",
+   "github-copilot",
+   "githubcopilot"
+  ],
+  "prefix": false
+ },
+ "cplusplus": {
+  "aliases": [
+   "cplusplus",
+   "cpp",
+   "clangd",
+   "clang"
+  ],
+  "prefix": false
+ },
+ "crewai": {
+  "aliases": [
+   "crewai"
+  ],
+  "prefix": false
+ },
+ "cursor": {
+  "aliases": [
+   "cursor"
+  ],
+  "prefix": false
+ },
+ "deepseek": {
+  "aliases": [
+   "deepseek"
+  ],
+  "prefix": false
+ },
+ "deno": {
+  "aliases": [
+   "deno"
+  ],
+  "prefix": false
+ },
+ "devin": {
+  "aliases": [
+   "devin"
+  ],
+  "prefix": false
+ },
+ "discord": {
+  "aliases": [
+   "discord"
+  ],
+  "prefix": true
+ },
+ "docker": {
+  "aliases": [
+   "docker"
+  ],
+  "prefix": true
+ },
+ "dotnet": {
+  "aliases": [
+   "dotnet",
+   "csharp",
+   "omnisharp"
+  ],
+  "prefix": false
+ },
+ "drizzle": {
+  "aliases": [
+   "drizzle",
+   "drizzle-orm"
+  ],
+  "prefix": false
+ },
+ "exa": {
+  "aliases": [
+   "exa",
+   "exa-search"
+  ],
+  "prefix": false
+ },
+ "ffmpeg": {
+  "aliases": [
+   "ffmpeg"
+  ],
+  "prefix": true
+ },
+ "figma": {
+  "aliases": [
+   "figma"
+  ],
+  "prefix": true
+ },
+ "firebase": {
+  "aliases": [
+   "firebase"
+  ],
+  "prefix": true
+ },
+ "firecrawl": {
+  "aliases": [
+   "firecrawl"
+  ],
+  "prefix": false
+ },
+ "fireworks": {
+  "aliases": [
+   "fireworks",
+   "fireworks-ai"
+  ],
+  "prefix": false
+ },
+ "framer": {
+  "aliases": [
+   "framer"
+  ],
+  "prefix": false
+ },
+ "gemini": {
+  "aliases": [
+   "gemini",
+   "google-gemini"
+  ],
+  "prefix": false
+ },
+ "git": {
+  "aliases": [
+   "git"
+  ],
+  "prefix": false
+ },
+ "gitea": {
+  "aliases": [
+   "gitea"
+  ],
+  "prefix": false
+ },
+ "github": {
+  "aliases": [
+   "github",
+   "gh"
+  ],
+  "prefix": true
+ },
+ "gitlab": {
+  "aliases": [
+   "gitlab"
+  ],
+  "prefix": true
+ },
+ "gmail": {
+  "aliases": [
+   "gmail"
+  ],
+  "prefix": false
+ },
+ "go": {
+  "aliases": [
+   "go",
+   "golang",
+   "gopls"
+  ],
+  "prefix": false
+ },
+ "google": {
+  "aliases": [
+   "google"
+  ],
+  "prefix": true
+ },
+ "google-calendar": {
+  "aliases": [
+   "google-calendar",
+   "gcal",
+   "googlecalendar"
+  ],
+  "prefix": false
+ },
+ "google-cloud": {
+  "aliases": [
+   "google-cloud",
+   "gcp",
+   "gcloud",
+   "googlecloud"
+  ],
+  "prefix": false
+ },
+ "google-docs": {
+  "aliases": [
+   "google-docs",
+   "gdocs",
+   "googledocs"
+  ],
+  "prefix": false
+ },
+ "google-drive": {
+  "aliases": [
+   "google-drive",
+   "gdrive",
+   "googledrive"
+  ],
+  "prefix": false
+ },
+ "google-sheets": {
+  "aliases": [
+   "google-sheets",
+   "gsheets",
+   "googlesheets"
+  ],
+  "prefix": false
+ },
+ "goose": {
+  "aliases": [
+   "goose"
+  ],
+  "prefix": false
+ },
+ "grafana": {
+  "aliases": [
+   "grafana"
+  ],
+  "prefix": false
+ },
+ "greptile": {
+  "aliases": [
+   "greptile"
+  ],
+  "prefix": false
+ },
+ "grok": {
+  "aliases": [
+   "grok"
+  ],
+  "prefix": false
+ },
+ "groq": {
+  "aliases": [
+   "groq"
+  ],
+  "prefix": false
+ },
+ "gsap": {
+  "aliases": [
+   "gsap"
+  ],
+  "prefix": true
+ },
+ "homebrew": {
+  "aliases": [
+   "homebrew",
+   "brew"
+  ],
+  "prefix": false
+ },
+ "huggingface": {
+  "aliases": [
+   "huggingface",
+   "hf",
+   "hugging-face"
+  ],
+  "prefix": false
+ },
+ "imessage": {
+  "aliases": [
+   "imessage"
+  ],
+  "prefix": false
+ },
+ "intellij": {
+  "aliases": [
+   "intellij",
+   "intellij-idea"
+  ],
+  "prefix": false
+ },
+ "iterm2": {
+  "aliases": [
+   "iterm2",
+   "iterm"
+  ],
+  "prefix": false
+ },
+ "java": {
+  "aliases": [
+   "java",
+   "jdtls",
+   "openjdk"
+  ],
+  "prefix": false
+ },
+ "javascript": {
+  "aliases": [
+   "javascript",
+   "js"
+  ],
+  "prefix": false
+ },
+ "jetbrains": {
+  "aliases": [
+   "jetbrains"
+  ],
+  "prefix": false
+ },
+ "jira": {
+  "aliases": [
+   "jira"
+  ],
+  "prefix": false
+ },
+ "jupyter": {
+  "aliases": [
+   "jupyter",
+   "jupyterlab"
+  ],
+  "prefix": false
+ },
+ "kiro": {
+  "aliases": [
+   "kiro"
+  ],
+  "prefix": false
+ },
+ "kotlin": {
+  "aliases": [
+   "kotlin"
+  ],
+  "prefix": false
+ },
+ "kubernetes": {
+  "aliases": [
+   "kubernetes",
+   "k8s",
+   "kubectl"
+  ],
+  "prefix": false
+ },
+ "langchain": {
+  "aliases": [
+   "langchain"
+  ],
+  "prefix": false
+ },
+ "laravel": {
+  "aliases": [
+   "laravel"
+  ],
+  "prefix": true
+ },
+ "linear": {
+  "aliases": [
+   "linear"
+  ],
+  "prefix": false
+ },
+ "llamaindex": {
+  "aliases": [
+   "llamaindex",
+   "llama-index"
+  ],
+  "prefix": false
+ },
+ "lmstudio": {
+  "aliases": [
+   "lmstudio",
+   "lm-studio"
+  ],
+  "prefix": false
+ },
+ "lottie": {
+  "aliases": [
+   "lottie",
+   "lottiefiles"
+  ],
+  "prefix": true
+ },
+ "lovable": {
+  "aliases": [
+   "lovable"
+  ],
+  "prefix": false
+ },
+ "lua": {
+  "aliases": [
+   "lua"
+  ],
+  "prefix": false
+ },
+ "make": {
+  "aliases": [
+   "make",
+   "make-com"
+  ],
+  "prefix": false
+ },
+ "manus": {
+  "aliases": [
+   "manus"
+  ],
+  "prefix": false
+ },
+ "mcp": {
+  "aliases": [
+   "mcp",
+   "model-context-protocol"
+  ],
+  "prefix": false
+ },
+ "meta": {
+  "aliases": [
+   "meta",
+   "meta-ai"
+  ],
+  "prefix": false
+ },
+ "microsoft": {
+  "aliases": [
+   "microsoft"
+  ],
+  "prefix": true
+ },
+ "mistral": {
+  "aliases": [
+   "mistral",
+   "mistralai"
+  ],
+  "prefix": false
+ },
+ "mongodb": {
+  "aliases": [
+   "mongodb",
+   "mongo"
+  ],
+  "prefix": true
+ },
+ "n8n": {
+  "aliases": [
+   "n8n"
+  ],
+  "prefix": false
+ },
+ "neon": {
+  "aliases": [
+   "neon"
+  ],
+  "prefix": false
+ },
+ "neovim": {
+  "aliases": [
+   "neovim",
+   "nvim"
+  ],
+  "prefix": false
+ },
+ "netlify": {
+  "aliases": [
+   "netlify"
+  ],
+  "prefix": false
+ },
+ "nodejs": {
+  "aliases": [
+   "nodejs",
+   "node"
+  ],
+  "prefix": false
+ },
+ "notion": {
+  "aliases": [
+   "notion"
+  ],
+  "prefix": true
+ },
+ "npm": {
+  "aliases": [
+   "npm",
+   "npx"
+  ],
+  "prefix": false
+ },
+ "nvidia": {
+  "aliases": [
+   "nvidia"
+  ],
+  "prefix": false
+ },
+ "obsidian": {
+  "aliases": [
+   "obsidian"
+  ],
+  "prefix": false
+ },
+ "ollama": {
+  "aliases": [
+   "ollama"
+  ],
+  "prefix": false
+ },
+ "openai": {
+  "aliases": [
+   "openai",
+   "chatgpt",
+   "gpt"
+  ],
+  "prefix": false
+ },
+ "opencode": {
+  "aliases": [
+   "opencode"
+  ],
+  "prefix": false
+ },
+ "openrouter": {
+  "aliases": [
+   "openrouter"
+  ],
+  "prefix": false
+ },
+ "perplexity": {
+  "aliases": [
+   "perplexity",
+   "perplexity-ai"
+  ],
+  "prefix": false
+ },
+ "php": {
+  "aliases": [
+   "php",
+   "intelephense"
+  ],
+  "prefix": false
+ },
+ "pipx": {
+  "aliases": [
+   "pipx"
+  ],
+  "prefix": false
+ },
+ "planetscale": {
+  "aliases": [
+   "planetscale"
+  ],
+  "prefix": false
+ },
+ "playcanvas": {
+  "aliases": [
+   "playcanvas"
+  ],
+  "prefix": true
+ },
+ "pnpm": {
+  "aliases": [
+   "pnpm"
+  ],
+  "prefix": false
+ },
+ "poetry": {
+  "aliases": [
+   "poetry"
+  ],
+  "prefix": false
+ },
+ "postgresql": {
+  "aliases": [
+   "postgresql",
+   "postgres",
+   "pg"
+  ],
+  "prefix": true
+ },
+ "prisma": {
+  "aliases": [
+   "prisma"
+  ],
+  "prefix": false
+ },
+ "prometheus": {
+  "aliases": [
+   "prometheus"
+  ],
+  "prefix": false
+ },
+ "puppeteer": {
+  "aliases": [
+   "puppeteer"
+  ],
+  "prefix": false
+ },
+ "python": {
+  "aliases": [
+   "python",
+   "pyright"
+  ],
+  "prefix": false
+ },
+ "qwen": {
+  "aliases": [
+   "qwen"
+  ],
+  "prefix": false
+ },
+ "react": {
+  "aliases": [
+   "react"
+  ],
+  "prefix": true
+ },
+ "redis": {
+  "aliases": [
+   "redis"
+  ],
+  "prefix": false
+ },
+ "replicate": {
+  "aliases": [
+   "replicate"
+  ],
+  "prefix": false
+ },
+ "replit": {
+  "aliases": [
+   "replit"
+  ],
+  "prefix": false
+ },
+ "rive": {
+  "aliases": [
+   "rive"
+  ],
+  "prefix": true
+ },
+ "roocode": {
+  "aliases": [
+   "roocode",
+   "roo-code",
+   "roo"
+  ],
+  "prefix": false
+ },
+ "ruby": {
+  "aliases": [
+   "ruby",
+   "rubocop"
+  ],
+  "prefix": false
+ },
+ "rust": {
+  "aliases": [
+   "rust",
+   "rust-analyzer",
+   "cargo"
+  ],
+  "prefix": false
+ },
+ "selenium": {
+  "aliases": [
+   "selenium"
+  ],
+  "prefix": false
+ },
+ "sentry": {
+  "aliases": [
+   "sentry"
+  ],
+  "prefix": false
+ },
+ "shadcn": {
+  "aliases": [
+   "shadcn",
+   "shadcn-ui",
+   "shadcnui"
+  ],
+  "prefix": false
+ },
+ "signal": {
+  "aliases": [
+   "signal"
+  ],
+  "prefix": false
+ },
+ "slack": {
+  "aliases": [
+   "slack"
+  ],
+  "prefix": true
+ },
+ "spotify": {
+  "aliases": [
+   "spotify"
+  ],
+  "prefix": false
+ },
+ "sqlite": {
+  "aliases": [
+   "sqlite"
+  ],
+  "prefix": false
+ },
+ "stripe": {
+  "aliases": [
+   "stripe"
+  ],
+  "prefix": true
+ },
+ "supabase": {
+  "aliases": [
+   "supabase"
+  ],
+  "prefix": true
+ },
+ "swift": {
+  "aliases": [
+   "swift",
+   "sourcekit"
+  ],
+  "prefix": false
+ },
+ "tavily": {
+  "aliases": [
+   "tavily"
+  ],
+  "prefix": false
+ },
+ "telegram": {
+  "aliases": [
+   "telegram"
+  ],
+  "prefix": false
+ },
+ "terraform": {
+  "aliases": [
+   "terraform"
+  ],
+  "prefix": false
+ },
+ "threejs": {
+  "aliases": [
+   "threejs",
+   "three"
+  ],
+  "prefix": true
+ },
+ "tmux": {
+  "aliases": [
+   "tmux"
+  ],
+  "prefix": false
+ },
+ "todoist": {
+  "aliases": [
+   "todoist"
+  ],
+  "prefix": false
+ },
+ "together": {
+  "aliases": [
+   "together",
+   "together-ai"
+  ],
+  "prefix": false
+ },
+ "trello": {
+  "aliases": [
+   "trello"
+  ],
+  "prefix": false
+ },
+ "typescript": {
+  "aliases": [
+   "typescript",
+   "ts"
+  ],
+  "prefix": false
+ },
+ "upstash": {
+  "aliases": [
+   "upstash"
+  ],
+  "prefix": false
+ },
+ "uv": {
+  "aliases": [
+   "uv"
+  ],
+  "prefix": false
+ },
+ "v0": {
+  "aliases": [
+   "v0"
+  ],
+  "prefix": false
+ },
+ "vercel": {
+  "aliases": [
+   "vercel"
+  ],
+  "prefix": false
+ },
+ "vim": {
+  "aliases": [
+   "vim"
+  ],
+  "prefix": false
+ },
+ "vscode": {
+  "aliases": [
+   "vscode",
+   "visual-studio-code",
+   "code-oss"
+  ],
+  "prefix": false
+ },
+ "warp": {
+  "aliases": [
+   "warp"
+  ],
+  "prefix": false
+ },
+ "whatsapp": {
+  "aliases": [
+   "whatsapp"
+  ],
+  "prefix": false
+ },
+ "windsurf": {
+  "aliases": [
+   "windsurf"
+  ],
+  "prefix": false
+ },
+ "xai": {
+  "aliases": [
+   "xai"
+  ],
+  "prefix": false
+ },
+ "yarn": {
+  "aliases": [
+   "yarn"
+  ],
+  "prefix": false
+ },
+ "youtube": {
+  "aliases": [
+   "youtube"
+  ],
+  "prefix": false
+ },
+ "zapier": {
+  "aliases": [
+   "zapier"
+  ],
+  "prefix": false
+ },
+ "zed": {
+  "aliases": [
+   "zed"
+  ],
+  "prefix": false
+ },
+ "zoom": {
+  "aliases": [
+   "zoom"
+  ],
+  "prefix": false
+ }
+}
