@@ -58,6 +58,9 @@ main > h1 { margin: 0 0 4px; font-size: 30px; }
 .ktile .badge img { width: 11px; height: 11px; }
 .ktile.small { width: 24px; height: 24px; margin: 0; border-radius: 4px; }
 .ktile.small img { width: 15px; height: 15px; }
+.ktile.brand { background: var(--cream); border: 1px solid var(--sand-tint); }
+.ktile.brand.dark { background: var(--ink); }
+.ktile.brand > img { width: 28px; height: 28px; object-fit: contain; }
 .kind-head { display: flex; align-items: center; gap: 8px; }
 .kcell { display: inline-flex; align-items: center; gap: 6px; }
 .panel .ktile { width: 56px; height: 56px; margin: 0 0 12px; }
